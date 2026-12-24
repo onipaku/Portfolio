@@ -1,0 +1,304 @@
+
+:root {
+  /* stock + ink */
+  --stock:      #E4E6DC;   /* uncoated cool grey-green paper */
+  --stock-deep: #D6D9CC;   /* second sheet, for image plates */
+  --ink:        #1C1D18;   /* near-black */
+  --ink-soft:   #5A5C52;   /* captions, labels */
+
+  /* the four craft inks — blocks and bars only */
+  --image: #FF48B0;
+  --sound: #0078BF;
+  --code:  #00A95C;
+  --form:  #F0A800;
+
+  /* darkened variants — the only ones ever used for text */
+  --image-text: #B4006F;
+  --sound-text: #005C93;
+  --code-text:  #00713E;
+  --form-text:  #8A5A00;
+
+  --measure: 34rem;        /* prose line length */
+  --gut: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;   /* clears the sticky bar on jump */
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--stock);
+  color: var(--ink);
+  font-family: Spectral, Georgia, serif;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus {
+  left: var(--gut); top: 0.75rem;
+  z-index: 20;
+  background: var(--ink); color: var(--stock);
+  padding: 0.5rem 0.85rem;
+  font: 500 0.8rem/1 "DM Mono", monospace;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+
+/* ---------------- nav bar ---------------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem var(--gut);
+  padding: 0.9rem var(--gut);
+  background: var(--stock);
+  border-bottom: 1px solid var(--ink);
+}
+
+.bar__name {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.bar__nav { margin-left: auto; }
+
+.bar__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+
+/* nav is set in ink, not craft colour — a project isn't one craft */
+.nav-link {
+  font: 500 0.8rem/1 "DM Mono", monospace;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 3px solid transparent;
+}
+.nav-link:hover,
+.nav-link:focus-visible { border-bottom-color: var(--ink); }
+.nav-link--quiet { color: var(--ink-soft); }
+
+
+/* ---------------- intro ---------------- */
+
+.intro {
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gut) clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--ink);
+}
+
+.intro__name {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.intro__text {
+  max-width: var(--measure);
+  margin: 1.4rem 0 0;
+}
+
+/* the key to the recipe bars */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 400 0.76rem/1 "DM Mono", monospace;
+  color: var(--ink-soft);
+}
+.key__chip {
+  width: 1.6rem;
+  height: 0.6rem;
+}
+
+
+/* ---------------- a project ---------------- */
+
+.project {
+  padding: clamp(3rem, 7vw, 5rem) var(--gut);
+  border-bottom: 1px solid var(--ink);
+}
+.project:last-child { border-bottom: 0; }
+
+.project__head { margin-bottom: clamp(2rem, 5vw, 3rem); }
+
+.project__title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+
+/* THE SIGNATURE: a segmented bar showing the craft mix. Segments are
+   flex children, so one craft gives a solid bar and three give thirds.
+   Add .w2 where a craft did roughly double the work. */
+.recipe {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  max-width: 22rem;
+  height: 0.6rem;
+  margin-top: 1rem;
+}
+.recipe > span { flex: 1; }
+.recipe > span.w2 { flex: 2; }
+
+.ink--image { background: var(--image); }
+.ink--sound { background: var(--sound); }
+.ink--code  { background: var(--code);  }
+.ink--form  { background: var(--form);  }
+
+.project__desc {
+  max-width: var(--measure);
+  margin: 1.4rem 0 0;
+}
+
+/* a wide lead image for the project as a whole */
+.lead-plate {
+  aspect-ratio: 16 / 7;
+  max-width: 62rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  background: var(--stock-deep);
+  border: 1px solid var(--ink);
+}
+.lead-plate img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------------- a discipline within a project ---------------- */
+
+.facet {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, var(--measure));
+  gap: clamp(0.75rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--ink);
+}
+.facet + .facet { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+
+/* the craft name carries its ink — this is where colour does its work */
+.facet__craft {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.craft--image { color: var(--image-text); }
+.craft--sound { color: var(--sound-text); }
+.craft--code  { color: var(--code-text);  }
+.craft--form  { color: var(--form-text);  }
+
+/* the medium line is data, so: mono, quiet */
+.facet__medium {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  font: 400 0.76rem/1.55 "DM Mono", monospace;
+  letter-spacing: 0.01em;
+}
+
+.facet__text > p {
+  max-width: var(--measure);
+  margin: 0 0 1.1rem;
+}
+.facet__text > p:last-child { margin-bottom: 0; }
+
+/* stack the label above the prose on narrow screens */
+@media (max-width: 52rem) {
+  .facet { grid-template-columns: minmax(0, 1fr); }
+  .facet__label { margin-bottom: 1.1rem; }
+}
+
+
+/* ---------------- media inside a facet ---------------- */
+
+/* a row of small plates; wraps on its own */
+.plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.plate {
+  flex: 1 1 9rem;
+  max-width: 14rem;
+  aspect-ratio: 1;
+  background: var(--stock-deep);
+  border: 1px solid var(--ink);
+  object-fit: cover;                /* applies when .plate is an <img> */
+}
+
+.audio {
+  width: 100%;
+  max-width: var(--measure);
+  margin-top: 1.5rem;
+}
+
+.snippet {
+  max-width: var(--measure);
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--stock-deep);
+  border-left: 3px solid var(--code);
+  font: 400 0.76rem/1.7 "DM Mono", monospace;
+  color: var(--ink);
+}
+.snippet code { font: inherit; }
+
+
+/* ---------------- contact ---------------- */
+
+.project--end { padding-bottom: clamp(3rem, 7vw, 5rem); }
+
+.email {
+  margin: 1.4rem 0 0;
+}
+.email a {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
