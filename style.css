@@ -6,11 +6,6 @@
   --ink:        #1C1D18;   /* near-black */
   --ink-soft:   #5A5C52;   /* captions, labels */
 
-  /* the four craft inks — blocks and bars only */
-  --image: #FF48B0;
-  --sound: #0078BF;
-  --code:  #00A95C;
-  --form:  #F0A800;
 
   /* darkened variants — the only ones ever used for text */
   --image-text: #B4006F;
