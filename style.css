@@ -2,17 +2,9 @@
 :root {
   /* stock + ink */
   --stock:      #131313;   /*background*/
-  --stock-deep: #b8e919;   /* second sheet, for image plates */
+  --stock-deep: #b8e919;   /*image plate bg*/
   --ink:        #b9b9b9;   /* text */
-  --ink-soft:   #5A5C52;   /* captions, labels */
-
-
-  /* darkened variants — the only ones ever used for text */
-  --image-text: #B4006F;
-  --sound-text: #005C93;
-  --code-text:  #00713E;
-  --form-text:  #8A5A00;
-
+  --ink-soft:   #5A5C52;   /*captions*/
   --measure: 34rem;        /* prose line length */
   --gut: clamp(1.25rem, 4vw, 3.5rem);
 }
@@ -21,7 +13,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;   /* clears the sticky bar on jump */
+  scroll-padding-top: 5.5rem;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -32,7 +24,7 @@ body {
   background: var(--stock);
   color: var(--ink);
   font-family: Spectral, Georgia, serif;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  font-size: 1rem;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,7 +43,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 
-/* ---------------- nav bar ---------------- */
+/*nav bar*/
 
 .bar {
   position: sticky;
@@ -84,7 +76,6 @@ a { color: inherit; }
   list-style: none;
 }
 
-/* nav is set in ink, not craft colour — a project isn't one craft */
 .nav-link {
   font: 500 0.8rem/1 "DM Mono", monospace;
   letter-spacing: 0.02em;
@@ -97,7 +88,7 @@ a { color: inherit; }
 .nav-link--quiet { color: var(--ink-soft); }
 
 
-/* ---------------- intro ---------------- */
+/*intro*/
 
 .intro {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gut) clamp(2rem, 5vw, 3rem);
@@ -118,29 +109,7 @@ a { color: inherit; }
   margin: 1.4rem 0 0;
 }
 
-/* the key to the recipe bars */
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.key li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font: 400 0.76rem/1 "DM Mono", monospace;
-  color: var(--ink-soft);
-}
-.key__chip {
-  width: 1.6rem;
-  height: 0.6rem;
-}
-
-
-/* ---------------- a project ---------------- */
+/* project */
 
 .project {
   padding: clamp(3rem, 7vw, 5rem) var(--gut);
@@ -150,6 +119,7 @@ a { color: inherit; }
 
 .project__head { margin-bottom: clamp(2rem, 5vw, 3rem); }
 
+/*title*/
 .project__title {
   margin: 0;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
@@ -161,31 +131,10 @@ a { color: inherit; }
   text-wrap: balance;
 }
 
-/* THE SIGNATURE: a segmented bar showing the craft mix. Segments are
-   flex children, so one craft gives a solid bar and three give thirds.
-   Add .w2 where a craft did roughly double the work. */
-.recipe {
-  display: flex;
-  gap: 3px;
-  width: 100%;
-  max-width: 22rem;
-  height: 0.6rem;
-  margin-top: 1rem;
-}
-.recipe > span { flex: 1; }
-.recipe > span.w2 { flex: 2; }
 
-.ink--image { background: var(--image); }
-.ink--sound { background: var(--sound); }
-.ink--code  { background: var(--code);  }
-.ink--form  { background: var(--form);  }
 
-.project__desc {
-  max-width: var(--measure);
-  margin: 1.4rem 0 0;
-}
+/*images plates*/
 
-/* a wide lead image for the project as a whole */
 .lead-plate {
   aspect-ratio: 16 / 7;
   max-width: 62rem;
@@ -199,70 +148,19 @@ a { color: inherit; }
   object-fit: cover;
 }
 
-
-/* ---------------- a discipline within a project ---------------- */
-
-.facet {
-  display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, var(--measure));
-  gap: clamp(0.75rem, 4vw, 3rem);
-  padding-top: clamp(1.75rem, 4vw, 2.5rem);
-  border-top: 1px solid var(--ink);
-}
-.facet + .facet { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
-
-/* the craft name carries its ink — this is where colour does its work */
-.facet__craft {
-  margin: 0;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-.craft--image { color: var(--image-text); }
-.craft--sound { color: var(--sound-text); }
-.craft--code  { color: var(--code-text);  }
-.craft--form  { color: var(--form-text);  }
-
-/* the medium line is data, so: mono, quiet */
-.facet__medium {
-  margin: 0.55rem 0 0;
-  color: var(--ink-soft);
-  font: 400 0.76rem/1.55 "DM Mono", monospace;
-  letter-spacing: 0.01em;
-}
-
-.facet__text > p {
-  max-width: var(--measure);
-  margin: 0 0 1.1rem;
-}
-.facet__text > p:last-child { margin-bottom: 0; }
-
-/* stack the label above the prose on narrow screens */
-@media (max-width: 52rem) {
-  .facet { grid-template-columns: minmax(0, 1fr); }
-  .facet__label { margin-bottom: 1.1rem; }
-}
-
-
-/* ---------------- media inside a facet ---------------- */
-
-/* a row of small plates; wraps on its own */
-.plates {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-.plate {
-  flex: 1 1 9rem;
-  max-width: 14rem;
-  aspect-ratio: 1;
+.section-plate{
+  aspect-ratio: 16 / 7;
+  max-width: 62rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
   background: var(--stock-deep);
   border: 1px solid var(--ink);
-  object-fit: cover;                /* applies when .plate is an <img> */
 }
+.section-plate img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
 
 .audio {
   width: 100%;
@@ -270,16 +168,5 @@ a { color: inherit; }
   margin-top: 1.5rem;
 }
 
-.snippet {
-  max-width: var(--measure);
-  margin: 1.5rem 0 0;
-  padding: 0.9rem 1rem;
-  overflow-x: auto;
-  background: var(--stock-deep);
-  border-left: 3px solid var(--code);
-  font: 400 0.76rem/1.7 "DM Mono", monospace;
-  color: var(--ink);
-}
-.snippet code { font: inherit; }
 
 
