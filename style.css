@@ -1,9 +1,9 @@
 
 :root {
   /* stock + ink */
-  --stock:      #E4E6DC;   /* uncoated cool grey-green paper */
-  --stock-deep: #D6D9CC;   /* second sheet, for image plates */
-  --ink:        #1C1D18;   /* near-black */
+  --stock:      #131313;   /*background*/
+  --stock-deep: #b8e919;   /* second sheet, for image plates */
+  --ink:        #b9b9b9;   /* text */
   --ink-soft:   #5A5C52;   /* captions, labels */
 
 
@@ -283,17 +283,3 @@ a { color: inherit; }
 .snippet code { font: inherit; }
 
 
-/* ---------------- contact ---------------- */
-
-.project--end { padding-bottom: clamp(3rem, 7vw, 5rem); }
-
-.email {
-  margin: 1.4rem 0 0;
-}
-.email a {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
