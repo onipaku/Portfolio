@@ -98,6 +98,7 @@ a { color: inherit; }
 .intro__name {
   margin: 0;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  color:rgb(99, 197, 192);
   font-weight: 500;
   font-size: clamp(2rem, 5vw, 3.25rem);
   line-height: 1;
@@ -119,24 +120,59 @@ a { color: inherit; }
 
 .project__head { margin-bottom: clamp(2rem, 5vw, 3rem); }
 
-/*title*/
 .project__title {
   margin: 0;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  color:#5043c9;
   font-weight: 600;
-  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-size: 3rem;
   line-height: 1;
   letter-spacing: -0.03em;
   max-width: 26ch;
   text-wrap: balance;
 }
 
+.project__desc {
+  max-width: var(--measure);
+  margin: 1.4rem 0 0;
+}
+
+/*sections*/
+.section__title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 26ch;
+  vertical-align: top;
+  text-wrap: balance;
+}
+.section__name {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.section-link {
+  font: 500 0.8rem/1 "DM Mono", monospace;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 3px solid transparent;
+}
+.section-link:hover,
+.section-link:focus-visible { border-bottom-color: var(--ink); }
+.section-link--quiet { color: var(--ink-soft); }
 
 
 /*images plates*/
 
 .lead-plate {
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 9;
   max-width: 62rem;
   margin-bottom: clamp(2rem, 5vw, 3rem);
   background: var(--stock-deep);
@@ -149,8 +185,8 @@ a { color: inherit; }
 }
 
 .section-plate{
-  aspect-ratio: 16 / 7;
-  max-width: 62rem;
+  aspect-ratio: 16 / 9;
+  max-width: 31rem;
   margin-bottom: clamp(2rem, 5vw, 3rem);
   background: var(--stock-deep);
   border: 1px solid var(--ink);
@@ -159,6 +195,7 @@ a { color: inherit; }
   display: block;
   width: 100%; height: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
 
