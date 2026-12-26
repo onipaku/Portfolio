@@ -24,12 +24,12 @@ a { color: inherit; }
 h1 { color: rgb(99, 197, 192);  font-family: "Melodica Regular"; font-size: 4rem; margin-bottom: 0.5rem; }
 h2 { color: #5043c9; font-size: 3rem; font-family: "Melodica Regular", Georgia, serif; }
 
-/* Images and audio fill the width of the page */
+/* Images and audio*/
 img { max-width: 100%; display: block; }
 audio { width: 100%; margin: 1rem 0; }
 
-/* Home page: big picture for each project, then clickable cards */
-.hero { width: 100%; max-height: 24rem; object-fit: cover; object-position: top; }
+/* Home page*/
+.hero { width: 100%; aspect-ratio:16/9; object-fit: cover; object-position: middle; }
 .hint { color: rgb(99, 197, 192); }
 
 .cards {
