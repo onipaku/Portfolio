@@ -148,6 +148,9 @@ a { color: inherit; }
   max-width: 26ch;
   vertical-align: top;
   text-wrap: balance;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 3px solid transparent;
 }
 .section__name {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
@@ -164,9 +167,9 @@ a { color: inherit; }
   padding-bottom: 2px;
   border-bottom: 3px solid transparent;
 }
-.section-link:hover,
-.section-link:focus-visible { border-bottom-color: var(--ink); }
-.section-link--quiet { color: var(--ink-soft); }
+.section__title:hover,
+.section__title:focus-visible { border-bottom-color: var(--ink); }
+.section__title--quiet { color: var(--ink-soft); }
 
 
 /*images plates*/
