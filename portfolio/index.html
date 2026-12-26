@@ -4,224 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio</title>
-
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="skip" href="#game">Skip to the projects</a>
+  <header>
+    <h1>Milla Cordonatto</h1>
+    <p>Welcome to my portfolio. Pick a project to see the details.</p>
+  </header>
 
-<!-- ============================================================
-     NAV BAR
-     ============================================================ -->
-<header class="bar">
-  <a class="bar__name" href="#top">Portfolio</a>
-  <nav class="bar__nav" aria-label="Projects">
-    <ul>
-      <li><a class="nav-link" href="#game">Game</a></li>
-      <li><a class="nav-link" href="#illustrations">Illustrations</a></li>
-      <li><a class="nav-link" href="#dalek">Dalek</a></li>
-      <li><a class="nav-link" href="#cosplay">Sam's Cosplay</a></li>
-    </ul>
-  </nav>
-</header>
+  <main>
 
-<main id="top">
+    <section id="game">
+      <h2>Game</h2>
+      <img class="hero" src="images/alien_lead.jpg" alt="Game">
+      <p>"Job Application!" is a small video game made as part of a group project in spécialité NSI. The team had 3 people and 4 weeks. It is a graphic-novel style game about a spy-alien trying to infiltrate Earth by passing a job interview.</p>
+      <p class="hint">Click a picture below to see the details:</p>
+      <ul class="cards">
+        <li><a href="game-music.html"><img src="images/alien_lead.jpg" alt="Music"><span class="card-title">Music</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="game-art.html"><img src="images/coffee_scene.jpg" alt="Art"><span class="card-title">Art</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="game-code.html"><img src="images/alien_lead.jpg" alt="Code"><span class="card-title">Code</span><span class="card-more">See details &rarr;</span></a></li>
+      </ul>
+    </section>
 
-  <!-- ============================================================
-       INTRO 
-       ============================================================ -->
-  <section class="intro">
-    <h1 class="intro__name">Milla Cordonatto - About me </h1>
+    <section id="3d">
+      <h2>3D</h2>
+      <img class="hero" src="images/anago.png" alt="3D">
+      <p>Projects that mainly used 3D modelling.</p>
+      <p class="hint">Click a picture below to see the details:</p>
+      <ul class="cards">
+        <li><a href="dalek.html"><img src="images/dalek_heading.jpeg" alt="Dalek figurine"><span class="card-title">Dalek figurine</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="others.html"><img src="images/anago.png" alt="Others"><span class="card-title">Others</span><span class="card-more">See details &rarr;</span></a></li>
+      </ul>
+    </section>
 
-    <p class="intro__text">
-      aaa
-    </p>
+    <section id="cosplay">
+      <h2>Cosplay</h2>
+      <img class="hero" src="images/photos_header.jpg" alt="Cosplay">
+      <p>Props I made for my Sam Porter Bridges cosplay.</p>
+      <p class="hint">Click a picture below to see the details:</p>
+      <ul class="cards">
+        <li><a href="odradek.html"><img src="images/odradek_header.jpg" alt="Odradek - a moving lamp"><span class="card-title">Odradek - a moving lamp</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="backpack.html"><img src="images/backpacl_cargo.jpeg" alt="Backpack"><span class="card-title">Backpack</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="photos.html"><img src="images/cosplay_header.jpg" alt="Photos"><span class="card-title">Photos</span><span class="card-more">See details &rarr;</span></a></li>
+      </ul>
+    </section>
 
+    <section id="illustrations">
+      <h2>Illustrations</h2>
+      <img class="hero" src="images/physint.JPG" alt="Illustrations">
+      <p>Various types of digital illustrations I made.</p>
+      <p class="hint">Click a picture below to see the details:</p>
+      <ul class="cards">
+        <li><a href="character-design.html"><img src="images/ocs.jpg" alt="Character Design"><span class="card-title">Character Design</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="digital-art.html"><img src="images/cliff.jpg" alt="Digital Art"><span class="card-title">Digital Art</span><span class="card-more">See details &rarr;</span></a></li>
+        <li><a href="anatomy-study.html"><img src="images/anatomy_legs.jpg" alt="Anatomy Study"><span class="card-title">Anatomy Study</span><span class="card-more">See details &rarr;</span></a></li>
+      </ul>
+    </section>
+  </main>
 
-
-  <!-- ============================================================
-       GAME
-       ============================================================ -->
-  <section class="project" id="game">
-    <header class="project__head">
-      <h2 class="project__title">Game</h2>
-      <p class="project__desc">
-        "Job Application!" is a small video game made as a part of a group project in spécialité NSI. The team consisted of 3 people, we had 4 weeks to work on it.
-      </p>
-      <p>It's a graphic novel kind of game that explores the story of an alien (spy-alien) trying to infiltrate the earth by passing a job interview.</p>
-    </header>
-
-    <div class="lead-plate">
-      <img src="images/alien_lead.jpg">
-    </div>
-
-    <table>
-
-      <tr>
-        <td>
-          <div class="section-plate">
-          <img src="images/coffee_scene.jpg">
-        </div>
-      </td>
-        <td>
-          <p class="section__title">Art
-          </p>
-      </td>
-      </tr>
-
-      <tr>
-        <td>    
-          <div class="section-plate">
-          <img src="images/alien_lead.jpg">
-        </div></td>
-        <td><h2 class="section__title">Music</h2></td>
-      </tr>
-      
-        <tr>
-        <td>    <div class="section-plate">
-          <img src="images/alien_lead.jpg">
-        </div></td>
-        <td><h2 class="section__title">
-          <nav class="bar__nav" aria-label="Projects">
-            <ul>
-              <li><a class="section-title" href="#game">Code</a></li>
-            </ul>
-          </nav>
-        </h2></td>
-      </tr>
-
-    </table>
-
-
-  </section>
-
-
-  <!-- ============================================================
-       ILLUSTRATIONS
-       ============================================================ -->
-  <section class="project" id="illustrations">
-    <header class="project__head">
-      <h2 class="project__title">Illustrations</h2>
-      <p class="project__desc">
-       Various type of digital Illustrations I made.
-      </p>
-      
-    </header>
-
-    <div class="lead-plate">
-      <img src="images/physint.JPG">
-    </div>
-
-    <table>
-
-      <tr>
-        <td>    <div class="section-plate">
-          <img src="images/cliff.jpg">
-        </div></td>
-        <td><p class="section__title">Digital Art</p></td>
-      </tr>
-
-      <tr>
-        <td>    
-          <div class="section-plate">
-          <img src="images/ocs.jpg">
-        </div></td>
-        <td><h2 class="section__title">Character Design</h2></td>
-      </tr>
-      
-        <tr>
-        <td>    <div class="section-plate">
-          <img src="images/anatomy_legs.jpg">
-        </div></td>
-        <td><h2 class="section__title">Anatomy Study</h2></td>
-      </tr>
-
-    </table>
-
-
-  </section>
-
-
-  <!-- ============================================================
-       3D   
-       ============================================================ -->
-  <section class="project" id="dalek">
-    <header class="project__head">
-      <h2 class="project__title">3D</h2>
-      <p class="project__desc">
-       Projects that mainly used 3d modelling.
-
-      </p>
-     </header>
-
-    <div class="lead-plate">
-      <img src="images/anago.png">
-    </div>
-
-    <table>
-
-      <tr>
-        <td>    <div class="section-plate">
-          <img src="images/dalek_heading.jpeg">
-        </div></td>
-        <td><p class="section__title">Dalek figurine</p></td>
-      </tr>
-
-      <tr>
-        <td>    
-          <div class="section-plate">
-          <img src="images/ocs.jpg">
-        </div></td>
-        <td><h2 class="section__title">Various 3d projects</h2></td>
-
-    </table>
-  </section>
-
-
-  <!-- ============================================================
-       PROJECT 4 — SAM'S COSPLAY
-       ============================================================ -->
-  <section class="project" id="cosplay">
-    <header class="project__head">
-      <h2 class="project__title">Cosplay</h2>
-      <p class="project__desc">
-        Various props I made for my Sam Porter Bridges cosplay
-      </p>
-    </header>
-    <div class="lead-plate">
-      <img src="images/photos_header.jpg">
-    </div>
-
-    <table>
-
-      <tr>
-        <td>    <div class="section-plate">
-          <img src="images/odradek_header.jpg">
-        </div></td>
-        <td><p class="section__title">Odradek - a moving lamp </p></td>
-      </tr>
-
-      <tr>
-        <td>    
-          <div class="section-plate">
-          <img src="images/backpacl_cargo.jpeg">
-        </div></td>
-        <td><h2 class="section__title">Backpack</h2></td>
-      </tr>
-
-      <tr>
-        <td>    <div class="section-plate">
-          <img src="images/cosplay_header.jpg">
-        </div></td>
-        <td><p class="section__title">Final cosplay photos</p></td>
-      </tr>
-    </table>
-
-  </section>
-
-
-
-</main>
 </body>
 </html>

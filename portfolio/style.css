@@ -1,212 +1,64 @@
-
-:root {
-  /* stock + ink */
-  --stock:      #131313;   /*background*/
-  --stock-deep: #b8e919;   /*image plate bg*/
-  --ink:        #b9b9b9;   /* text */
-  --ink-soft:   #5A5C52;   /*captions*/
-  --measure: 34rem;        /* prose line length */
-  --gut: clamp(1.25rem, 4vw, 3.5rem);
+/* Custom font for the theme titles */
+@font-face {
+  font-family: "Coral Pixels";
+  src: url("fonts/CoralPixels-Regular.ttf");
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
+/* Colours used everywhere */
 body {
-  margin: 0;
-  background: var(--stock);
-  color: var(--ink);
-  font-family: Spectral, Georgia, serif;
-  font-size: 1rem;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
+  background: #131313;
+  color: #b9b9b9;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  max-width: 60rem;      /* keeps the page from getting too wide */
+  margin: 0 auto;        /* centres the page */
+  padding: 1rem;
 }
 
 a { color: inherit; }
 
-.skip { position: absolute; left: -9999px; }
-.skip:focus {
-  left: var(--gut); top: 0.75rem;
-  z-index: 20;
-  background: var(--ink); color: var(--stock);
-  padding: 0.5rem 0.85rem;
-  font: 500 0.8rem/1 "DM Mono", monospace;
-}
+h1 { color: rgb(99, 197, 192); font-size: 2.5rem; margin-bottom: 0.5rem; }
+h2 { color: #5043c9; font-size: 2rem; font-family: "Coral Pixels", Georgia, serif; }
 
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Images and audio fill the width of the page */
+img { max-width: 100%; display: block; }
+audio { width: 100%; margin: 1rem 0; }
 
+/* Home page: big picture for each project, then clickable cards */
+.hero { width: 100%; max-height: 24rem; object-fit: cover; object-position: top; }
+.hint { color: rgb(99, 197, 192); }
 
-/*nav bar*/
-
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem var(--gut);
-  padding: 0.9rem var(--gut);
-  background: var(--stock);
-  border-bottom: 1px solid var(--ink);
-}
-
-.bar__name {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.bar__nav { margin-left: auto; }
-
-.bar__nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin: 0; padding: 0;
+.cards {
   list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
+.cards li { width: 15rem; }
 
-.nav-link {
-  font: 500 0.8rem/1 "DM Mono", monospace;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 3px solid transparent;
-}
-.nav-link:hover,
-.nav-link:focus-visible { border-bottom-color: var(--ink); }
-.nav-link--quiet { color: var(--ink-soft); }
-
-
-/*intro*/
-
-.intro {
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gut) clamp(2rem, 5vw, 3rem);
-  border-bottom: 1px solid var(--ink);
-}
-
-.intro__name {
-  margin: 0;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  color:rgb(99, 197, 192);
-  font-weight: 500;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
-
-.intro__text {
-  max-width: var(--measure);
-  margin: 1.4rem 0 0;
-}
-
-/* project */
-
-.project {
-  padding: clamp(3rem, 7vw, 5rem) var(--gut);
-  border-bottom: 1px solid var(--ink);
-}
-.project:last-child { border-bottom: 0; }
-
-.project__head { margin-bottom: clamp(2rem, 5vw, 3rem); }
-
-.project__title {
-  margin: 0;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  color:#5043c9;
-  font-weight: 600;
-  font-size: 3rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  max-width: 26ch;
-  text-wrap: balance;
-}
-
-.project__desc {
-  max-width: var(--measure);
-  margin: 1.4rem 0 0;
-}
-
-/*sections*/
-.section__title {
-  margin: 0;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  max-width: 26ch;
-  vertical-align: top;
-  text-wrap: balance;
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 3px solid transparent;
-}
-.section__name {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.section-link {
-  font: 500 0.8rem/1 "DM Mono", monospace;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 3px solid transparent;
-}
-.section__title:hover,
-.section__title:focus-visible { border-bottom-color: var(--ink); }
-.section__title--quiet { color: var(--ink-soft); }
-
-
-/*images plates*/
-
-.lead-plate {
-  aspect-ratio: 16 / 9;
-  max-width: 62rem;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  background: var(--stock-deep);
-  border: 1px solid var(--ink);
-}
-.lead-plate img {
+/* Each card is a bordered box, so it looks like a button */
+.cards a {
   display: block;
-  width: 100%; height: 100%;
-  object-fit: cover;
+  padding: 0.5rem;
+  border: 2px solid #5043c9;
+  text-decoration: none;
 }
+.cards a:hover { background: #5043c9; color: white; }
 
-.section-plate{
-  aspect-ratio: 16 / 9;
-  max-width: 31rem;
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  background: var(--stock-deep);
-  border: 1px solid var(--ink);
+.cards img { height: 9rem; width: 100%; object-fit: cover; object-position: top; }
+.card-title { display: block; margin-top: 0.4rem; font-size: 1.2rem; }
+.card-more { display: block; color: rgb(99, 197, 192); }
+.cards a:hover .card-more { color: white; }
+
+/* Detail pages */
+.group { margin-bottom: 0; text-transform: uppercase; letter-spacing: 0.1em; }
+main img { margin: 1.5rem 0; }
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid #b9b9b9;
 }
-.section-plate img {
-  display: block;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-
-.audio {
-  width: 100%;
-  max-width: var(--measure);
-  margin-top: 1.5rem;
-}
-
-
-
+main + .page-nav { border-bottom: 0; border-top: 1px solid #b9b9b9; }
